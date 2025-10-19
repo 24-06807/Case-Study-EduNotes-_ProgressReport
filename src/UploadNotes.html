@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload Notes</title>
+    <link rel="stylesheet" href="UploadNotes.css" />
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+    <div class="logo-container">
+        <img src="logo.png" alt="EduNotes Logo" class="logo" />
+        <h1>EDUNOTES</h1>
+    </div>
+</header>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+    <ul>
+        <li><a href="home.html"><i class="icon">🏠</i> Home</a></li>
+        <li><a href="mynotes.html"><i class="icon">📚</i> My Notes</a></li>
+        <li><a href="uploadnotes.html" class="active"><i class="icon">➕</i> Upload Notes</a></li>
+        <li><a href="me.html"><i class="icon">👤</i> Me</a></li>
+    </ul>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div class="upload-container">
+        <form class="upload-form" id="uploadForm">
+            <label for="topic">Topic:</label>
+            <input type="text" id="topic" name="topic" required>
+
+            <label for="subject">Subject:</label>
+            <input type="text" id="subject" name="subject" required>
+
+            <div class="upload-section">
+                <div class="upload-box" id="dropArea">
+                    <label for="file-upload" class="file-label">
+                        <img src="uploadingimg.png" alt="Upload Icon" class="upload-icon">
+                        <p>Drag & Drop files here or click to browse</p>
+                        <small>(Accepted: PDF, PPT, Images)</small>
+                    </label>
+                    <input type="file" id="file-upload" accept=".pdf,.ppt,.pptx,image/*">
+                </div>
+
+                <div class="file-details" id="fileDetails">
+                    <p><strong>Selected File:</strong> <span class="file-name">None</span></p>
+                    <p><strong>File Size:</strong> <span class="file-size">0 MB</span></p>
+                    <div class="button-group">
+                        <button type="button" class="btn preview" id="previewBtn">Preview</button>
+                        <button type="button" class="btn cancel" id="cancelBtn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn post">Post</button>
+        </form>
+    </div>
+</main>
+
+<!-- Preview Modal -->
+<div id="previewModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <div class="preview-area" id="previewArea">
+            <p>No file selected</p>
+        </div>
+    </div>
+</div>
+
+<script src="uploadnotes.js"></script>
+</body>
+</html>

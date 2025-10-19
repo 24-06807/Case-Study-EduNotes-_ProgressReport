@@ -1,0 +1,274 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Layout */
+body {
+    display: flex;
+    min-height: 100vh;
+    background-color: #fff;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    background-color: #800000;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.logo {
+    width: 40px;
+    height: auto;
+}
+
+h1 {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: #4b0000;
+    width: 180px;
+    position: fixed;
+    top: 70px;
+    bottom: 0;
+    left: 0;
+    padding-top: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin: 15px 0;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: #800000;
+    border-radius: 10px;
+}
+
+/* Main Content */
+.main-content {
+    margin-top: 90px;
+    margin-left: 200px;
+    padding: 30px;
+    width: calc(100% - 200px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.upload-container {
+    width: 100%;
+    max-width: 900px;
+    background-color: #fff;
+}
+
+/* Upload Form */
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+input[type="text"] {
+    width: 100%;
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    background-color: #d9d9d9;
+    padding: 10px;
+    font-size: 16px;
+}
+
+.upload-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.upload-box {
+    flex: 1;
+    min-width: 250px;
+    background-color: #d9d9d9;
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    border: 2px dashed #800000;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-box.dragover {
+    background-color: #f7e7e7;
+}
+
+.upload-icon {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+.file-label p {
+    font-size: 14px;
+}
+
+.file-label small {
+    display: block;
+    font-size: 13px;
+    color: #333;
+    font-weight: 600;
+}
+
+#file-upload {
+    display: none;
+}
+
+.file-details {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.file-details p {
+    font-size: 15px;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.preview,
+.cancel {
+    background-color: #d9d9d9;
+}
+
+.preview:hover,
+.cancel:hover {
+    background-color: #bbb;
+}
+
+.post {
+    width: 100%;
+    background-color: #800000;
+    color: white;
+    font-weight: 600;
+}
+
+.post:hover {
+    background-color: #a00000;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #800000;
+}
+
+.preview-area iframe,
+.preview-area img {
+    width: 100%;
+    border-radius: 10px;
+    max-height: 80vh;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        top: 0;
+        display: flex;
+        justify-content: space-around;
+        padding: 10px 0;
+    }
+
+    .main-content {
+        margin: 150px 0 0 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .upload-section {
+        flex-direction: column;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+}
